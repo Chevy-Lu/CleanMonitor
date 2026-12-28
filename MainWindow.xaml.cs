@@ -451,7 +451,7 @@ public partial class MainWindow : Window
         SetRing(ringCpu, s.CpuLoad);
         valGpu.Text = $"{s.GpuLoad:F0}%";
         subGpu.Text = s.GpuTemp > 0 ? $"{s.GpuTemp:F1} °C" : "";
-        gpuTotal.Text = GbLine(s.GpuMemTotal, "VRAM");
+        gpuTotal.Text = GbLine(s.GpuMemTotal, "");
         SetRing(ringGpu, s.GpuLoad);
         double ramPct = s.RamTotal > 0 ? s.RamUsed / s.RamTotal * 100 : 0;
         valRam.Text = $"{ramPct:F0}%";
