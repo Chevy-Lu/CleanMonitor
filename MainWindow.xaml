@@ -245,15 +245,19 @@
                                 </Border.Effect>
                                 <Viewbox Width="21" Height="14">
                                     <Canvas Width="24" Height="16">
-                                        <Rectangle Stroke="White" StrokeThickness="1.6" RadiusX="1.5"
-                                                   Canvas.Left="1" Canvas.Top="2" Width="22" Height="10"/>
-                                        <Ellipse Stroke="White" StrokeThickness="1.6"
-                                                 Canvas.Left="4" Canvas.Top="4.5" Width="5" Height="5"/>
+                                        <!-- angular shroud with a chamfered top-right corner, RTX 50 style -->
+                                        <Path Stroke="White" StrokeThickness="1.6" StrokeLineJoin="Miter"
+                                              Data="M2,2 H19 L22,5 V13 H2 Z"/>
+                                        <!-- twin axial fans -->
+                                        <Ellipse Stroke="White" StrokeThickness="1.5"
+                                                 Canvas.Left="4.5" Canvas.Top="5.5" Width="5" Height="5"/>
+                                        <Ellipse Stroke="White" StrokeThickness="1.5"
+                                                 Canvas.Left="10.5" Canvas.Top="5.5" Width="5" Height="5"/>
+                                        <!-- memory chips on the right of the shroud -->
                                         <Rectangle Stroke="White" StrokeThickness="1.3"
-                                                   Canvas.Left="13.5" Canvas.Top="5" Width="3" Height="4"/>
-                                        <Rectangle Stroke="White" StrokeThickness="1.3"
-                                                   Canvas.Left="18.5" Canvas.Top="5" Width="3" Height="4"/>
-                                        <Path Stroke="White" StrokeThickness="1.6" Data="M4,12 V15 H11 V12"/>
+                                                   Canvas.Left="18" Canvas.Top="6" Width="2.5" Height="4"/>
+                                        <!-- PCIe bracket tab -->
+                                        <Path Stroke="White" StrokeThickness="1.6" Data="M4,13 V15.5 H10 V13"/>
                                     </Canvas>
                                 </Viewbox>
                             </Border>
