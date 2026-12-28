@@ -261,7 +261,7 @@
                                         <Path Stroke="White" StrokeThickness="1.1"
                                               Data="M22.0,5.5 H22.6 M22.0,8 H22.6 M22.0,10.5 H22.6"/>
                                         <!-- PCIe bracket tab -->
-                                        <Path Stroke="White" StrokeThickness="1.4" Data="M4,13 V15 H9 V13"/>
+                                        <Path Stroke="White" StrokeThickness="1.4" Data="M4,13 V16.5 H10 V13"/>
                                     </Canvas>
                                 </Viewbox>
                             </Border>
