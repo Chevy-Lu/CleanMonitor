@@ -171,10 +171,10 @@
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <TextBlock x:Name="valGpu" Text="--" Style="{StaticResource BigVal}"/>
                                     <TextBlock x:Name="subGpu" Text="" Style="{StaticResource SubVal}"/>
+                                    <TextBlock x:Name="gpuTotal" Text="" Style="{StaticResource SubVal}"/>
                                 </StackPanel>
                             </Grid>
                             <TextBlock x:Name="gpuName" Text="GPU" Style="{StaticResource CardTitle}" Margin="0,11,0,0"/>
-                            <TextBlock x:Name="gpuTotal" Text="" Style="{StaticResource SubVal}" Margin="0,2,0,0"/>
                         </StackPanel>
                         </Viewbox>
                     </Border>
@@ -193,10 +193,10 @@
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <TextBlock x:Name="valRam" Text="--" Style="{StaticResource BigVal}"/>
                                     <TextBlock x:Name="subRam" Text="" Style="{StaticResource SubVal}"/>
+                                    <TextBlock x:Name="ramTotal" Text="" Style="{StaticResource SubVal}"/>
                                 </StackPanel>
                             </Grid>
                             <TextBlock Text="RAM" Style="{StaticResource CardTitle}" Margin="0,11,0,0"/>
-                            <TextBlock x:Name="ramTotal" Text="" Style="{StaticResource SubVal}" Margin="0,2,0,0"/>
                         </StackPanel>
                         </Viewbox>
                     </Border>
