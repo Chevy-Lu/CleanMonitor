@@ -243,21 +243,23 @@
                                 <Border.Effect>
                                     <DropShadowEffect x:Name="glowIcoGpuMem" Color="#3DD68C" BlurRadius="7" ShadowDepth="0" Opacity="0.55"/>
                                 </Border.Effect>
-                                <Viewbox Width="21" Height="14">
+                                <Viewbox Width="22" Height="13">
                                     <Canvas Width="24" Height="16">
-                                        <!-- angular shroud with a chamfered top-right corner, RTX 50 style -->
-                                        <Path Stroke="White" StrokeThickness="1.6" StrokeLineJoin="Miter"
-                                              Data="M2,2 H19 L22,5 V13 H2 Z"/>
-                                        <!-- twin axial fans -->
-                                        <Ellipse Stroke="White" StrokeThickness="1.5"
-                                                 Canvas.Left="4.5" Canvas.Top="5.5" Width="5" Height="5"/>
-                                        <Ellipse Stroke="White" StrokeThickness="1.5"
-                                                 Canvas.Left="10.5" Canvas.Top="5.5" Width="5" Height="5"/>
-                                        <!-- memory chips on the right of the shroud -->
-                                        <Rectangle Stroke="White" StrokeThickness="1.3"
-                                                   Canvas.Left="18" Canvas.Top="6" Width="2.5" Height="4"/>
+                                        <!-- slim elongated shroud, chamfered top-right corner -->
+                                        <Path Stroke="White" StrokeThickness="1.5" StrokeLineJoin="Miter"
+                                              Data="M1,4 H21 L23,6 V12 H1 Z"/>
+                                        <!-- twin axial fans filling the shroud height -->
+                                        <Ellipse Stroke="White" StrokeThickness="1.4"
+                                                 Canvas.Left="2.5" Canvas.Top="5" Width="6" Height="6"/>
+                                        <Ellipse Stroke="White" StrokeThickness="1.4"
+                                                 Canvas.Left="9" Canvas.Top="5" Width="6" Height="6"/>
+                                        <!-- the FE diagonal slice across the shroud -->
+                                        <Path Stroke="White" StrokeThickness="1.5" Data="M17.5,4 L15.5,12"/>
+                                        <!-- memory chip behind the slice -->
+                                        <Rectangle Stroke="White" StrokeThickness="1.2"
+                                                   Canvas.Left="18.5" Canvas.Top="6.5" Width="2.5" Height="3"/>
                                         <!-- PCIe bracket tab -->
-                                        <Path Stroke="White" StrokeThickness="1.6" Data="M4,13 V15.5 H10 V13"/>
+                                        <Path Stroke="White" StrokeThickness="1.5" Data="M4,12 V14.5 H9 V12"/>
                                     </Canvas>
                                 </Viewbox>
                             </Border>
