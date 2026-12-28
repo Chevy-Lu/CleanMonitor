@@ -248,18 +248,18 @@
                                         <!-- Founders Edition: X-pattern bridge between the two shroud halves -->
                                         <Path Stroke="White" StrokeThickness="1.4"
                                               Data="M1,3 H23 V13 H1 Z"/>
-                                        <Path Stroke="White" StrokeThickness="1.4" Data="M9.6,3 L14.4,13"/>
-                                        <Path Stroke="White" StrokeThickness="1.4" Data="M14.4,3 L9.6,13"/>
+                                        <Path Stroke="White" StrokeThickness="1.4" Data="M8.6,3 L15.4,13"/>
+                                        <Path Stroke="White" StrokeThickness="1.4" Data="M15.4,3 L8.6,13"/>
                                         <!-- one fan per shroud half -->
                                         <Ellipse Stroke="White" StrokeThickness="1.4"
-                                                 Canvas.Left="2.8" Canvas.Top="4.8" Width="6.4" Height="6.4"/>
+                                                 Canvas.Left="2.2" Canvas.Top="4.8" Width="6.4" Height="6.4"/>
                                         <Ellipse Stroke="White" StrokeThickness="1.4"
-                                                 Canvas.Left="14.8" Canvas.Top="4.8" Width="6.4" Height="6.4"/>
+                                                 Canvas.Left="15.4" Canvas.Top="4.8" Width="6.4" Height="6.4"/>
                                         <!-- exposed fin stacks at both ends -->
                                         <Path Stroke="White" StrokeThickness="1.1"
-                                              Data="M1.6,5.5 H2.6 M1.6,8 H2.6 M1.6,10.5 H2.6"/>
+                                              Data="M1.4,5.5 H2.0 M1.4,8 H2.0 M1.4,10.5 H2.0"/>
                                         <Path Stroke="White" StrokeThickness="1.1"
-                                              Data="M21.4,5.5 H22.4 M21.4,8 H22.4 M21.4,10.5 H22.4"/>
+                                              Data="M22.0,5.5 H22.6 M22.0,8 H22.6 M22.0,10.5 H22.6"/>
                                         <!-- PCIe bracket tab -->
                                         <Path Stroke="White" StrokeThickness="1.4" Data="M4,13 V15 H9 V13"/>
                                     </Canvas>
