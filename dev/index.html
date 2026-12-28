@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CleanMonitor — dev sandbox</title>
+<style>
+  /* ---- palette (mirrors App.xaml dark + ApplyTheme light) ---- */
+  :root{
+    --bg:#0B0E14; --card:#10141D; --card-border:#1C2434;
+    --fg:#E8ECF4; --bigval:#E8ECF4; --muted:#8A93A6;
+    --track:#1A2130; --btn-hover:rgba(255,255,255,.13);
+    --grad:linear-gradient(135deg,#1B2540 0%,#171F34 20%,#121A29 40%,#0D1119 65%,#0C1017 80%,#0B0E14 100%);
+    --shadow:0 4px 24px rgba(0,0,0,.2);
+    --ring-glow:8px; --ico-glow:5px;
+  }
+  body.light{
+    --bg:#F2F4F8; --card:#FFFFFF; --card-border:#D8DEE9;
+    --fg:#10141D; --bigval:#3A3F47; --muted:#5A6068;
+    --grad:linear-gradient(135deg,#FFFFFF 0%,#F4F6FA 50%,#E8ECF3 100%);
+    --shadow:0 3px 14px rgba(0,0,0,.06);
+    --ring-glow:5px; --ico-glow:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#05070B; display:flex; align-items:center; justify-content:center;
+    font-family:"Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  body.light{background:#DDE3EC}
+
+  /* ---- the app window, at its real 880x575 ---- */
+  .window{
+    width:880px; height:575px; background:var(--grad); position:relative;
+    display:grid; grid-template-rows:44px 1fr 40px; overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+
+  /* header */
+  .header{position:relative; z-index:5}
+  .brand{position:absolute; left:13px; top:12px; height:36px; display:flex; align-items:center; gap:10px}
+  .brand img{width:36px; height:36px}
+  .brand .name{font-size:21.4px; color:var(--muted)}
+  .brand .namewrap{display:flex; flex-direction:column; justify-content:center; line-height:1.12}
+  .brand .sub{font-size:10.5px; color:var(--muted); margin-top:1px}
+  .winbtns{position:absolute; right:0; top:0; height:44px; display:flex; align-items:stretch; margin-right:0}
+  .winbtn{
+    width:46px; height:44px; border:0; background:transparent; color:var(--fg);
+    font-family:"Segoe MDL2 Assets"; font-size:10px; cursor:pointer; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .winbtn:hover{background:var(--btn-hover)}
+  .winbtn.theme{font-size:19px}
+  .winbtn.close{margin-right:-16px}
+
+  /* dashboard */
+  .dash{margin:29px 50px 0; display:grid; grid-template-rows:1fr auto; min-height:0}
+  .gauges{display:grid; grid-template-columns:repeat(3,1fr); min-height:0}
+  .card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:14px;
+    padding:16px 12px; margin:8px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .ringwrap{position:relative; width:150px; height:150px; margin:6px 0}
+  .ringwrap svg{position:absolute; inset:0; overflow:visible}
+  .ring-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2px;
+  }
+  .bigval{font-size:30px; font-weight:700; color:var(--bigval); line-height:1}
+  .subval{font-size:11px; color:var(--muted)}
+  .cardtitle{font-size:12px; color:var(--muted); margin-top:11px; text-align:center;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  /* tiles */
+  .tiles{display:grid; grid-template-columns:repeat(4,1fr); margin:29px 0 30px}
+  .tile{
+    background:var(--card); border:1px solid var(--card-border); border-radius:12px;
+    padding:12px 10px; margin:6px; box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:10px;
+  }
+  .ico{
+    width:34px; height:34px; border-radius:9px; flex:0 0 34px; color:#fff;
+    font-size:15px; display:flex; align-items:center; justify-content:center;
+  }
+  .tiletext{display:flex; flex-direction:column; gap:1px; min-width:0}
+  .tilelabel{font-size:9px; color:var(--muted); letter-spacing:.3px}
+  .tileval{font-size:14px; font-weight:600; color:var(--bigval)}
+
+  /* footer */
+  .footer{display:flex; align-items:center; justify-content:center;
+    font-size:15.6px; color:var(--muted); opacity:.3}
+
+  /* ring + icon glow colours */
+  .cpu{stroke:#4C8DFF; filter:drop-shadow(0 0 var(--ring-glow) #4C8DFF)}
+  .gpu{stroke:#3DD68C; filter:drop-shadow(0 0 var(--ring-glow) #3DD68C)}
+  .ram{stroke:#B57BFF; filter:drop-shadow(0 0 var(--ring-glow) #B57BFF)}
+  .track{stroke:var(--track)}
+  .ico.power{background:#FF7A45; filter:drop-shadow(0 0 var(--ico-glow) #FF7A45)}
+  .ico.clock{background:#4C8DFF; filter:drop-shadow(0 0 var(--ico-glow) #4C8DFF)}
+  .ico.gpumem{background:#3DD68C; filter:drop-shadow(0 0 var(--ico-glow) #3DD68C)}
+  .ico.mem{background:#B57BFF; filter:drop-shadow(0 0 var(--ico-glow) #B57BFF)}
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="header">
+      <div class="brand"><img src="/icon.png" alt=""><span class="namewrap"><span class="name">CleanMonitor</span><span class="sub">by Chevy-Lu</span></span></div>
+      <div class="winbtns">
+        <button class="winbtn theme" id="themeBtn" title="theme">&#xE706;</button>
+        <button class="winbtn" title="minimize">&#xE921;</button>
+        <button class="winbtn" title="maximize">&#xE922;</button>
+        <button class="winbtn close" title="close">&#xE8BB;</button>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="gauges">
+        <div class="card">
+          <div class="ringwrap">
+            <svg viewBox="0 0 150 150">
+              <circle class="track" cx="75" cy="75" r="70" fill="none" stroke-width="10"/>
+              <circle class="cpu" id="ringCpu" cx="75" cy="75" r="70" fill="none" stroke-width="10"
+                      stroke-linecap="round" transform="rotate(-90 75 75)"/>
+            </svg>
+            <div class="ring-center"><div class="bigval" id="valCpu">--</div><div class="subval" id="subCpu"></div></div>
+          </div>
+          <div class="cardtitle" id="cpuName">CPU</div>
+        </div>
+        <div class="card">
+          <div class="ringwrap">
+            <svg viewBox="0 0 150 150">
+              <circle class="track" cx="75" cy="75" r="70" fill="none" stroke-width="10"/>
+              <circle class="gpu" id="ringGpu" cx="75" cy="75" r="70" fill="none" stroke-width="10"
+                      stroke-linecap="round" transform="rotate(-90 75 75)"/>
+            </svg>
+            <div class="ring-center"><div class="bigval" id="valGpu">--</div><div class="subval" id="subGpu"></div></div>
+          </div>
+          <div class="cardtitle" id="gpuName">GPU</div>
+        </div>
+        <div class="card">
+          <div class="ringwrap">
+            <svg viewBox="0 0 150 150">
+              <circle class="track" cx="75" cy="75" r="70" fill="none" stroke-width="10"/>
+              <circle class="ram" id="ringRam" cx="75" cy="75" r="70" fill="none" stroke-width="10"
+                      stroke-linecap="round" transform="rotate(-90 75 75)"/>
+            </svg>
+            <div class="ring-center"><div class="bigval" id="valRam">--</div><div class="subval" id="subRam"></div></div>
+          </div>
+          <div class="cardtitle" id="ramName">RAM</div>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile"><div class="ico power">&#x26A1;</div><div class="tiletext"><div class="tilelabel">CPU POWER</div><div class="tileval" id="tilePower">--</div></div></div>
+        <div class="tile"><div class="ico clock">&#x23F1;</div><div class="tiletext"><div class="tilelabel">CPU CLOCK</div><div class="tileval" id="tileClock">--</div></div></div>
+        <div class="tile"><div class="ico gpumem">&#x1F4BE;</div><div class="tiletext"><div class="tilelabel">GPU MEMORY</div><div class="tileval" id="tileGpuMem">--</div></div></div>
+        <div class="tile"><div class="ico mem">&#x1F9E0;</div><div class="tiletext"><div class="tilelabel">MEMORY USED</div><div class="tileval" id="tileMem">--</div></div></div>
+      </div>
+    </div>
+
+    <div class="footer">v1.0.0</div>
+  </div>
+
+<script>
+  const C = 2 * Math.PI * 70;
+  const $ = id => document.getElementById(id);
+  const setRing = (el, pct) => {
+    const len = C * Math.max(0, Math.min(100, pct)) / 100;
+    el.setAttribute("stroke-dasharray", `${len} ${C}`);
+  };
+  const f0 = n => Math.round(n).toString();
+  const f1 = n => n.toFixed(1);
+  const f2 = n => n.toFixed(2);
+
+  function apply(s){
+    $("cpuName").textContent = s.cpu || "CPU";
+    $("gpuName").textContent = s.gpu || "GPU";
+    $("valCpu").textContent = f0(s.cpuLoad) + "%";
+    $("subCpu").textContent = s.cpuTemp > 0 ? f1(s.cpuTemp) + " °C" : "";
+    setRing($("ringCpu"), s.cpuLoad);
+    $("valGpu").textContent = f0(s.gpuLoad) + "%";
+    $("subGpu").textContent = s.gpuTemp > 0 ? f1(s.gpuTemp) + " °C" : "";
+    setRing($("ringGpu"), s.gpuLoad);
+    const ramPct = s.ramTotal > 0 ? s.ramUsed / s.ramTotal * 100 : 0;
+    $("valRam").textContent = f0(ramPct) + "%";
+    $("subRam").textContent = s.ramTemp > 0 ? f0(s.ramTemp) + " °C" : "";
+    setRing($("ringRam"), ramPct);
+    $("tilePower").textContent = s.cpuPower > 0 ? f0(s.cpuPower) + " W" : "--";
+    $("tileClock").textContent = s.cpuClock > 0 ? f2(s.cpuClock / 1000) + " GHz" : "--";
+    $("tileGpuMem").textContent = s.gpuMemUsed > 0 ? f1(s.gpuMemUsed / 1024) + " GB" : "--";
+    $("tileMem").textContent = s.ramUsed > 0 ? f1(s.ramUsed / 1024) + " GB" : "--";
+  }
+
+  async function poll(){
+    try { apply(await (await fetch("/metrics")).json()); } catch(e){}
+  }
+  poll(); setInterval(poll, 1000);
+
+  $("themeBtn").onclick = () => document.body.classList.toggle("light");
+
+  // auto-reload when any dev file changes
+  let last = null;
+  setInterval(async () => {
+    try {
+      const t = await (await fetch("/__reload")).text();
+      if (last !== null && t !== last) location.reload();
+      last = t;
+    } catch(e){}
+  }, 600);
+</script>
+</body>
+</html>
