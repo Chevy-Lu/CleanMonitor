@@ -433,6 +433,15 @@ public partial class MainWindow : Window
         ring.Data = fig;
     }
 
+    private static string GbLine(double mb, string suffix)
+    {
+        if (mb <= 0) return "";
+        var v = mb / 1024;
+        var s = v.ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
+        if (s.EndsWith(".0")) s = s[..^2];
+        return suffix.Length > 0 ? s + " GB " + suffix : s + " GB";
+    }
+
     private void Apply(Snapshot s)
     {
         cpuName.Text = s.CpuName;
@@ -442,10 +451,12 @@ public partial class MainWindow : Window
         SetRing(ringCpu, s.CpuLoad);
         valGpu.Text = $"{s.GpuLoad:F0}%";
         subGpu.Text = s.GpuTemp > 0 ? $"{s.GpuTemp:F1} °C" : "";
+        gpuTotal.Text = GbLine(s.GpuMemTotal, "VRAM");
         SetRing(ringGpu, s.GpuLoad);
         double ramPct = s.RamTotal > 0 ? s.RamUsed / s.RamTotal * 100 : 0;
         valRam.Text = $"{ramPct:F0}%";
         subRam.Text = s.RamTemp > 0 ? $"{s.RamTemp:F0} °C" : "";
+        ramTotal.Text = GbLine(s.RamTotal, "");
         SetRing(ringRam, ramPct);
         tilePower.Text = s.CpuPower > 0 ? $"{s.CpuPower:F0} W" : "--";
         tileClock.Text = s.CpuClock > 0 ? $"{s.CpuClock / 1000:F2} GHz" : "--";
