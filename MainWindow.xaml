@@ -246,7 +246,7 @@
                                 <TextBlock Text="&#x1F4BE;" Style="{StaticResource IconGlyph}"/>
                             </Border>
                             <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="GPU MEMORY" Style="{StaticResource TileLabel}"/>
+                                <TextBlock Text="VRAM USED" Style="{StaticResource TileLabel}"/>
                                 <TextBlock x:Name="tileGpuMem" Text="--" Style="{StaticResource TileVal}"/>
                             </StackPanel>
                         </StackPanel>
