@@ -246,8 +246,8 @@
                                 <Viewbox Width="22" Height="13">
                                     <Canvas Width="24" Height="16">
                                         <!-- Founders Edition: X-pattern bridge between the two shroud halves -->
-                                        <Path Stroke="White" StrokeThickness="1.4"
-                                              Data="M1,3 H23 V13 H1 Z"/>
+                                        <Rectangle Stroke="White" StrokeThickness="1.4" RadiusX="2.5" RadiusY="2.5"
+                                                   Canvas.Left="1" Canvas.Top="3" Width="22" Height="10"/>
                                         <Path Stroke="White" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M8.6,3 L15.4,13"/>
                                         <Path Stroke="White" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M15.4,3 L8.6,13"/>
                                         <!-- one fan per shroud half -->
