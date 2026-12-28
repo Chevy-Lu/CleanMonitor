@@ -292,7 +292,7 @@
         </Grid>
 
         <!-- footer: version stamp (text overwritten from the assembly version at startup) -->
-        <TextBlock x:Name="footerVer" Grid.Row="2" Text="v1.0.0"
+        <TextBlock x:Name="footerVer" Grid.Row="2" Text="v1.0.2"
                    HorizontalAlignment="Center" VerticalAlignment="Center"
                    FontSize="15.6" Opacity="0.3" Foreground="{DynamicResource Muted}"/>
 
