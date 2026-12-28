@@ -243,7 +243,7 @@
                                 <Border.Effect>
                                     <DropShadowEffect x:Name="glowIcoGpuMem" Color="#3DD68C" BlurRadius="7" ShadowDepth="0" Opacity="0.55"/>
                                 </Border.Effect>
-                                <Viewbox Width="22" Height="13">
+                                <Viewbox Width="26" Height="15.5">
                                     <Canvas Width="24" Height="16">
                                         <!-- Founders Edition: X-pattern bridge between the two shroud halves -->
                                         <Rectangle Stroke="White" StrokeThickness="1.4" RadiusX="1.2" RadiusY="1.2"
