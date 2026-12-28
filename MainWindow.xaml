@@ -6,7 +6,7 @@
         ResizeMode="CanResize"
         Background="{DynamicResource BgGrad}"
         Width="880" Height="575"
-        MinWidth="540" MinHeight="400" MaxWidth="880"
+        MinWidth="540" MinHeight="400"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display">
     <Window.Resources>
@@ -134,7 +134,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <UniformGrid Grid.Row="0" Columns="3">
+            <UniformGrid x:Name="GaugeRow" Grid.Row="0" Columns="3">
                     <!-- CPU gauge -->
                     <Border Style="{StaticResource CardStyle}" Margin="8" MaxWidth="335" MaxHeight="460">
                         <Viewbox Stretch="Uniform">
@@ -201,7 +201,7 @@
                 </UniformGrid>
 
                 <!-- stat tiles -->
-                <UniformGrid Grid.Row="1" Columns="4" Margin="0,29,0,30">
+                <UniformGrid x:Name="TileRow" Grid.Row="1" Columns="4" Margin="0,29,0,30">
                     <Border Style="{StaticResource Tile}" Margin="6" MaxWidth="270" MaxHeight="110">
                         <Viewbox Stretch="Uniform">
                         <StackPanel Orientation="Horizontal">

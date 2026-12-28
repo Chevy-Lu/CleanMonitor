@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -66,6 +67,13 @@ public partial class MainWindow : Window
         StateChanged += (_, _) =>
         {
             if (WindowState == WindowState.Normal) ApplyMaxLayout(false);
+        };
+        // The 880 width cap applies only while the window sits at its minimum height;
+        // as soon as it is taller than that, the width resizes freely.
+        SizeChanged += (_, _) =>
+        {
+            if (WindowState != WindowState.Maximized && ActualHeight > 0)
+                MaxWidth = ActualHeight <= MinHeight + 0.5 ? NormalMaxWidth : double.PositiveInfinity;
         };
     }
 
@@ -169,8 +177,11 @@ public partial class MainWindow : Window
                 throw new InvalidDataException("non-finite geometry");   // NaN/Inf would propagate through the clamps
             var wa = SystemParameters.WorkArea;
             double d = DpiScale();
-            w = Math.Min(Math.Max(MinWidth, Math.Min(w / d, wa.Width)), MaxWidth);
             h = Math.Max(MinHeight, Math.Min(h / d, wa.Height));
+            // Width cap applies only while the window sits at its minimum height
+            // (same rule the SizeChanged handler enforces live).
+            w = Math.Min(Math.Max(MinWidth, Math.Min(w / d, wa.Width)),
+                         h <= MinHeight + 0.5 ? NormalMaxWidth : double.PositiveInfinity);
             x = Math.Max(wa.Left, Math.Min(x / d, wa.Right - w));
             y = Math.Max(wa.Top, Math.Min(y / d, wa.Bottom - h));
             Left = x; Top = y; Width = w; Height = h;
@@ -265,9 +276,29 @@ public partial class MainWindow : Window
     // Restore the normal centered 820 column on the way back.
     private void ApplyMaxLayout(bool maximized)
     {
-        MaxWidth = maximized ? double.PositiveInfinity : NormalMaxWidth;
+        // Normal-state width cap follows the height rule: 880 only at minimum height,
+        // free width above it (SizeChanged keeps this in step during live resizes).
+        MaxWidth = maximized || ActualHeight > MinHeight + 0.5
+            ? double.PositiveInfinity
+            : NormalMaxWidth;
         DashGrid.HorizontalAlignment = maximized ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
         DashGrid.MaxWidth = maximized ? double.PositiveInfinity : NormalDashMaxWidth;
+        // Fully stretched: centre the capped cards in their cells and pull them
+        // in a little so the air between neighbours grows instead of staying put.
+        var gm = maximized ? 24.0 : 8.0;
+        var tm = maximized ? 18.0 : 6.0;
+        foreach (var c in GaugeRow.Children) if (c is Border b)
+        {
+            b.Margin = new Thickness(gm);
+            b.HorizontalAlignment = maximized ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+            b.MaxWidth = maximized ? 300 : double.PositiveInfinity;
+        }
+        foreach (var c in TileRow.Children) if (c is Border b)
+        {
+            b.Margin = new Thickness(tm);
+            b.HorizontalAlignment = maximized ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+            b.MaxWidth = maximized ? 235 : double.PositiveInfinity;
+        }
         // Swap the maximize glyph for the restore (two-squares) glyph while maximized.
         MaxBtn.Content = maximized ? "\ue923" : "\ue922";
     }
