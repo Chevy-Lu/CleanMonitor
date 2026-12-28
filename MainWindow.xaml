@@ -248,8 +248,8 @@
                                         <!-- Founders Edition: X-pattern bridge between the two shroud halves -->
                                         <Path Stroke="White" StrokeThickness="1.4"
                                               Data="M1,3 H23 V13 H1 Z"/>
-                                        <Path Stroke="White" StrokeThickness="1.4" Data="M8.6,3 L15.4,13"/>
-                                        <Path Stroke="White" StrokeThickness="1.4" Data="M15.4,3 L8.6,13"/>
+                                        <Path Stroke="White" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M8.6,3 L15.4,13"/>
+                                        <Path Stroke="White" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M15.4,3 L8.6,13"/>
                                         <!-- one fan per shroud half -->
                                         <Ellipse Stroke="White" StrokeThickness="1.4"
                                                  Canvas.Left="2.2" Canvas.Top="4.8" Width="6.4" Height="6.4"/>
